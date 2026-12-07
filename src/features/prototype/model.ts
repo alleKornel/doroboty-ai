@@ -1,4 +1,5 @@
 import { z } from "zod";
+import demo from "./data/demo-applications.json" with { type: "json" };
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
@@ -146,7 +147,8 @@ export const cardSections = [
   "outcome",
   "reflection",
 ] as const;
-export const cardLabels: Record<(typeof cardSections)[number], string> = {
+export type ContributionSection = (typeof cardSections)[number];
+export const cardLabels: Record<ContributionSection, string> = {
   challenge: "Wyzwanie",
   contribution: "Mój wkład",
   aiUse: "Rola AI",
@@ -181,9 +183,11 @@ const reviewSchema = z.object({
   cardVersion: z.number().int().positive().optional(),
   ratings: z.partialRecord(z.enum(cardSections), z.number().int().min(1).max(5)),
 });
+export const demoApplicationsVersion = 1;
 export const stateSchema = z
   .object({
     version: z.literal(1),
+    demoApplicationsVersion: z.literal(demoApplicationsVersion).optional(),
     activePersonId: id.nullable(),
     companies: z.array(companySchema).min(1).max(200),
     jobs: z.array(jobSchema).min(1).max(1000),
@@ -278,6 +282,73 @@ export const stateSchema = z
 export type State = z.infer<typeof stateSchema>;
 export type Person = State["people"][number];
 export type Application = State["applications"][number];
+
+const demoPeople = z.array(personSchema).parse(demo.people);
+const demoApplications = demo.applications.map(({ candidateId, jobSlug, submittedAt, answer }) => {
+  const person = demoPeople.find((item) => item.id === candidateId);
+  const job = marketplace.jobs.find((item) => item.slug === jobSlug);
+  if (person?.role !== "candidate" || !job) throw new Error("Invalid demo application fixture");
+  return applicationSchema.parse({
+    id: `application-${candidateId}-${jobSlug}`,
+    candidateId,
+    jobId: job.id,
+    companyId: job.companyId,
+    jobTitle: job.title,
+    candidateName: person.name,
+    cv: person.cv,
+    answer,
+    sourceNotes: "",
+    generatedAnswer: "",
+    score: person.exampleScore,
+    summary: person.exampleSummary,
+    stage: "submitted",
+    events: [{ stage: "submitted", at: submittedAt, note: "" }],
+  });
+});
+const demoCards = demo.contributions.map(({ candidateId, ...content }) => ({
+  candidateId,
+  draft: content,
+  published: content,
+  version: 1,
+  publishedAt: "2026-11-02T09:00:00.000Z",
+}));
+
+export function addDemoApplications(state: State): State {
+  if (state.demoApplicationsVersion === demoApplicationsVersion) return state;
+
+  const publishedJobs = new Map(
+    state.jobs.filter((job) => job.publicationStatus === "published").map((job) => [job.id, job]),
+  );
+  const existingPersonIds = new Set(state.people.map((person) => person.id));
+  const existingApplicationIds = new Set(state.applications.map((application) => application.id));
+  const demoPersonIds = new Set<string>();
+  const people = [...state.people];
+  for (const person of demoPeople) {
+    if (existingPersonIds.has(person.id)) continue;
+    if (person.companyId && !state.companies.some((company) => company.id === person.companyId))
+      continue;
+    people.push(person);
+    demoPersonIds.add(person.id);
+  }
+  const applications = demoApplications.filter(
+    (example) =>
+      demoPersonIds.has(example.candidateId) &&
+      publishedJobs.get(example.jobId)?.companyId === example.companyId &&
+      !existingApplicationIds.has(example.id),
+  );
+  const result = stateSchema.safeParse({
+    ...state,
+    demoApplicationsVersion,
+    people,
+    applications: [...state.applications, ...applications],
+    contributionCards: [
+      ...state.contributionCards,
+      ...demoCards.filter((card) => demoPersonIds.has(card.candidateId)),
+    ],
+  });
+  return result.success ? result.data : state;
+}
+
 export type Action =
   | { type: "select_person"; id: string | null }
   | { type: "profile"; value: z.infer<typeof profileSchema> }
@@ -364,7 +435,7 @@ export function initialState(): State {
   state.contributionCards[0].published = structuredClone(state.contributionCards[0].draft);
   state.contributionCards[0].version = 1;
   state.contributionCards[0].publishedAt = "2026-11-02T09:00:00.000Z";
-  return stateSchema.parse(state);
+  return addDemoApplications(stateSchema.parse(state));
 }
 export function publishedJobs(state: State): JobWithCompany[] {
   return state.jobs

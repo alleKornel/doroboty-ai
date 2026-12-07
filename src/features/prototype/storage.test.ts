@@ -25,6 +25,31 @@ describe("browser persistence and recovery", () => {
     expect(readState(storage).state).toEqual(s);
     expect(parseState(serializeState(s))).toEqual(s);
   });
+  it("adds the prepared applications to an older save without replacing its records", () => {
+    const state = initialState();
+    const [existing] = state.applications;
+    const legacy = {
+      ...state,
+      demoApplicationsVersion: undefined,
+      people: state.people.filter(
+        ({ id }) => !id.startsWith("candidate-demo-") && id !== "employer-plain-sight",
+      ),
+      applications: [{ ...existing, answer: "Existing saved application preserved after update." }],
+      contributionCards: state.contributionCards.slice(0, 1),
+      activePersonId: "candidate-marek",
+    };
+    const storage = memory(serializeState(legacy));
+    const loaded = readState(storage).state;
+    expect(loaded.activePersonId).toBe(legacy.activePersonId);
+    expect(loaded.applications[0]).toEqual(legacy.applications[0]);
+    expect(loaded.contributionCards[0]).toEqual(legacy.contributionCards[0]);
+    for (const job of loaded.jobs)
+      expect(
+        loaded.applications.filter((application) => application.jobId === job.id).length,
+      ).toBeGreaterThanOrEqual(2);
+    saveState(storage, loaded);
+    expect(readState(storage).state).toEqual(loaded);
+  });
   it("protects incompatible/corrupt original saves", () => {
     for (const raw of ["{", JSON.stringify({ ...initialState(), version: 2 })]) {
       const storage = memory(raw);

@@ -272,20 +272,19 @@
 }
 .pp-employer-copy {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(128px, 23%, 220px));
   align-items: center;
-  gap: 25px;
+  gap: clamp(16px, 3vw, 32px);
   margin-top: 24px;
+}
+.pp-employer-copy > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .pp-employer-copy > div > p {
   font-size: 14px;
   line-height: 1.8;
   color: var(--pp-muted);
-}
-.pp-employer-copy > img {
-  width: 180px;
-  height: 145px;
-  object-fit: contain;
 }
 .pp-offer-related {
   margin-top: 50px;
@@ -372,14 +371,6 @@
   .pp-offer-employer {
     padding: 28px;
   }
-  .pp-employer-copy {
-    grid-template-columns: minmax(0, 1fr) 120px;
-    gap: 18px;
-  }
-  .pp-employer-copy > img {
-    width: 120px;
-    height: 120px;
-  }
 }
 @media (max-width: 850px) {
   .pp-offer-grid {
@@ -429,12 +420,6 @@
   }
   .pp-offer-employer {
     padding: 25px 23px;
-  }
-  .pp-employer-copy {
-    grid-template-columns: 1fr;
-  }
-  .pp-employer-copy > img {
-    display: none;
   }
   .pp-offer-related .pp-job-card {
     grid-template-columns: 65px minmax(0, 1fr) 228px;
@@ -573,16 +558,8 @@
     font-size: 31px;
   }
   .pp-employer-copy {
-    grid-template-columns: 1fr 90px;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 22px;
-  }
-  .pp-employer-copy > img {
-    display: block;
-    width: 90px;
-    height: 100px;
-    align-self: start;
-    margin-top: 5px;
   }
   .pp-employer-copy > div > p {
     font-size: 13px;

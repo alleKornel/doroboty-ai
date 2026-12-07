@@ -45,7 +45,7 @@ export function EmployerJobs() {
                     {job.title}
                   </Link>
                   <p className="mt-3 text-muted-foreground">
-                    {state.applications.filter((x) => x.jobId === job.id).length} aplikacji ·{" "}
+                    Zgłoszenia ({state.applications.filter((x) => x.jobId === job.id).length}) ·{" "}
                     {job.publicationStatus === "published" ? "Opublikowana" : "Szkic"}
                   </p>
                 </div>

@@ -1,5 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { initialState, transition, type Action, type State } from "./model";
+import {
+  demoApplicationsVersion,
+  initialState,
+  transition,
+  type Action,
+  type State,
+} from "./model";
 import { parseState, readState, saveState, type StoragePort } from "./storage";
 function browserStorage(): StoragePort | null {
   try {
@@ -44,7 +50,7 @@ function useStore() {
   function importState(raw: string) {
     try {
       const next = parseState(raw);
-      commit(next, true);
+      commit({ ...next, demoApplicationsVersion }, true);
       return true;
     } catch (e) {
       setError((e as Error).message);

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
+import { Bot, ChartNoAxesColumn, Flag, Lightbulb, Wrench } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Field } from "./field";
@@ -10,9 +11,30 @@ import {
   cardSections,
   currentPerson,
   type Application,
+  type ContributionSection,
   type Contribution,
   type State,
 } from "./model";
+
+const sectionIcons = {
+  challenge: Flag,
+  contribution: Wrench,
+  aiUse: Bot,
+  outcome: ChartNoAxesColumn,
+  reflection: Lightbulb,
+};
+
+function SectionTitle({ section }: { section: ContributionSection }) {
+  const Icon = sectionIcons[section];
+  return (
+    <span className="study-section-title">
+      <span className="demo-section-icon">
+        <Icon aria-hidden="true" size={18} />
+      </span>
+      {cardLabels[section]}
+    </span>
+  );
+}
 
 const blankCard = (): Contribution => ({
   challenge: "",
@@ -58,8 +80,12 @@ export function ContributionEditor() {
           </div>
           <div className="study-fields">
             {cardSections.map((section) => (
-              <Field key={section} label={cardLabels[section]}>
+              <div key={section} className="study-edit-section">
+                <label htmlFor={`card-${section}`}>
+                  <SectionTitle section={section} />
+                </label>
                 <Textarea
+                  id={`card-${section}`}
                   value={draft[section]}
                   maxLength={1200}
                   rows={4}
@@ -69,7 +95,7 @@ export function ContributionEditor() {
                 <span id={`${section}-hint`} className="study-hint">
                   Co najmniej 10 znaków przed publikacją · {draft[section].length}/1200
                 </span>
-              </Field>
+              </div>
             ))}
           </div>
           <div className="study-actions">
@@ -118,13 +144,48 @@ export function ContributionEditor() {
   );
 }
 
-function ContributionView({ value }: { value: Contribution }) {
+function ContributionView({
+  value,
+  rating,
+}: {
+  value: Contribution;
+  rating?: {
+    values: State["studyReviews"][number]["ratings"];
+    onChange: (section: ContributionSection, rating: number) => void;
+  };
+}) {
   return (
     <div className="study-card-sections">
       {cardSections.map((section) => (
         <section key={section} className="study-card-section">
-          <h3>{cardLabels[section]}</h3>
-          <p>{value[section] || "Ta sekcja jest pusta."}</p>
+          <h3>
+            <SectionTitle section={section} />
+          </h3>
+          <p className={value[section] ? undefined : "study-muted"}>
+            {value[section] || "Ta sekcja jest pusta."}
+          </p>
+          {rating && (
+            <label className="study-rating">
+              <span>Ocena</span>
+              <select
+                aria-label={`Ocena: ${cardLabels[section]}`}
+                className="native-select"
+                value={rating.values[section] ?? ""}
+                onChange={(event) => {
+                  if (event.target.value) rating.onChange(section, Number(event.target.value));
+                }}
+              >
+                <option value="" disabled>
+                  Wybierz ocenę
+                </option>
+                {[1, 2, 3, 4, 5].map((score) => (
+                  <option key={score} value={score}>
+                    {score}/5
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </section>
       ))}
     </div>
@@ -266,37 +327,22 @@ function CandidateComparison({ application }: { application: Application }) {
             <p>{person?.bio}</p>
             {card?.published ? (
               <>
-                <ContributionView value={card.published} />
-                <p className="study-muted">
+                <p className="study-card-instruction study-muted">
                   Opublikowana wersja {card.version}. Oceń tylko widoczne treści, od 1 do 5.
                 </p>
-                <div className="study-ratings">
-                  {cardSections.map((section) => (
-                    <label key={section} className="study-rating">
-                      <span>{cardLabels[section]}</span>
-                      <select
-                        aria-label={`Ocena: ${cardLabels[section]}`}
-                        className="native-select"
-                        value={ratings[section] ?? ""}
-                        onChange={(event) =>
-                          run({
-                            type: "study_rate",
-                            applicationId: application.id,
-                            section,
-                            rating: Number(event.target.value),
-                          })
-                        }
-                      >
-                        <option value="">Wybierz ocenę</option>
-                        {[1, 2, 3, 4, 5].map((rating) => (
-                          <option key={rating} value={rating}>
-                            {rating}/5
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  ))}
-                </div>
+                <ContributionView
+                  value={card.published}
+                  rating={{
+                    values: ratings,
+                    onChange: (section, rating) =>
+                      run({
+                        type: "study_rate",
+                        applicationId: application.id,
+                        section,
+                        rating,
+                      }),
+                  }}
+                />
                 <div className="study-score" aria-live="polite">
                   <span>Wynik eksperymentalny</span>
                   <strong>{studyScore === null ? "Oceń 5 sekcji" : `${studyScore}/100`}</strong>

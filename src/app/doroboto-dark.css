@@ -380,18 +380,86 @@ select option {
   justify-self: end;
 }
 .pp-employer-signal {
-  display: grid;
-  place-content: center;
-  min-height: 230px;
-  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: clamp(132px, 15vw, 210px);
+  padding: 14px;
   background: #172533;
   border: 1px solid var(--gui-edge);
+  border-radius: var(--gui-radius-s);
   color: var(--gui-link);
-  font-size: 34px;
+  font-size: clamp(20px, 3vw, 34px);
   font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.05em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-align: center;
+  text-transform: uppercase;
+}
+@media (max-width: 700px) {
+  .pp-employer-signal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 0.45em;
+    min-height: 0;
+  }
+}
+
+.demo-section-icon {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--gui-link);
+  background: var(--gui-surface-muted);
+  border: 1px solid var(--gui-edge);
+  border-radius: var(--gui-radius-s);
+}
+.persona-groups {
+  display: grid;
+  gap: 30px;
+}
+.persona-group-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.persona-group-heading h2 {
+  font-size: 21px;
+}
+.persona-group-heading p,
+.persona-card p {
+  margin-top: 5px;
+  color: var(--gui-text-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.persona-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(14px, 2.5vw, 22px);
+  overflow-wrap: anywhere;
+}
+.persona-card h3 {
+  font-size: 18px;
+}
+.persona-card p {
+  flex: 1;
+  margin-bottom: 16px;
+}
+.persona-card button {
+  max-width: 100%;
+  height: auto;
+  min-height: 40px;
+  padding-block: 8px;
+  white-space: normal;
 }
 
 .study-layout {
@@ -441,12 +509,37 @@ select option {
 }
 .study-fields {
   display: grid;
-  gap: 20px;
+  gap: 12px;
 }
-.study-fields .field,
+.study-edit-section,
+.study-card-section {
+  min-width: 0;
+  padding: clamp(12px, 1.6vw, 18px);
+  border: 1px solid var(--gui-edge);
+  border-radius: var(--gui-radius-m);
+  background: var(--gui-surface-muted);
+}
+.study-edit-section,
 .study-decision .field {
   display: grid;
   gap: 7px;
+}
+.study-edit-section textarea {
+  background: var(--gui-surface);
+}
+.study-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gui-text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.study-section-title .demo-section-icon {
+  background: var(--gui-surface);
 }
 .study-hint {
   color: var(--gui-text-muted);
@@ -469,23 +562,21 @@ select option {
 }
 .study-card-sections {
   display: grid;
-  gap: 0;
-  margin-block: 18px;
+  gap: 10px;
+  margin-block: 14px 20px;
 }
-.study-card-section {
-  border-top: 1px solid var(--gui-edge);
-  padding-block: 16px;
-}
-.study-card-section h3 {
-  font-size: 15px;
-  color: var(--gui-link);
-  margin: 0 0 7px;
-  letter-spacing: 0;
+.study-layout .study-card-section h3 {
+  margin: 0 0 10px;
 }
 .study-card-section p {
   white-space: pre-wrap;
+  font-size: 14px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+.study-card-instruction {
+  margin-top: 18px;
+  font-size: 14px;
 }
 .study-published-preview {
   margin-top: 28px;
@@ -520,20 +611,21 @@ select option {
   font-size: 22px;
   color: var(--gui-link);
 }
-.study-ratings {
-  display: grid;
-  gap: 10px;
-  margin-block: 20px;
-}
 .study-rating {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 140px;
   align-items: center;
   gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gui-edge);
+  color: var(--gui-text-muted);
+  font-size: 14px;
 }
 .study-rating .native-select {
   min-height: 40px;
   padding: 8px;
+  background: var(--gui-surface);
 }
 .study-score {
   display: grid;
@@ -610,7 +702,10 @@ select option {
     display: inline-flex;
     margin-top: 14px;
   }
+}
+@media (max-width: 380px) {
   .study-rating {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
   }
 }

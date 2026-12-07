@@ -275,6 +275,12 @@ test("map, hash deep links and unknown records work without external requests", 
 test("mobile navigation, dark appearance and keyboard person selection", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/#/auth/sign-in");
+  await expect(page.getByRole("region", { name: "Rekruter", exact: true })).toContainText(
+    "oceniaj aplikacje",
+  );
+  await expect(page.getByRole("region", { name: "Kandydat", exact: true })).toContainText(
+    "wyślij aplikację",
+  );
   const anna = page.getByRole("button", { name: "Wejdź jako Anna Kowalska", exact: true });
   await anna.focus();
   await page.keyboard.press("Enter");
@@ -637,6 +643,10 @@ test("marketplace uses the dark system and keeps search usable across breakpoint
     );
     await page.goto("/#/oferty/ai-product-manager");
     await expect(page.locator(".pp-offer-hero h1")).toHaveCSS("font-family", /Roboto DoRoboty/);
+    const company = (await page.locator("#employer").boundingBox())!;
+    const graphic = (await page.locator(".pp-employer-signal").boundingBox())!;
+    expect(graphic.x).toBeGreaterThan(company.x);
+    expect(graphic.x + graphic.width).toBeLessThan(company.x + company.width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -1045,6 +1055,10 @@ test("shortlist study locks variant order and discards ratings after a new publi
   await expect(
     page.getByText("W fikcyjnym pilotażu średni czas pierwszej odpowiedzi spadł o 25%."),
   ).toBeVisible();
+  const outcome = page.locator(".study-card-section").filter({
+    has: page.getByRole("heading", { name: "Efekt", exact: true }),
+  });
+  await expect(outcome.getByRole("combobox", { name: "Ocena: Efekt" })).toBeVisible();
   for (const rating of await page.locator(".study-rating select").all())
     await rating.selectOption("4");
   await expect(page.locator(".study-score")).toContainText("74/100");

@@ -492,9 +492,9 @@ export function JobPage() {
               </Link>
             </div>
             <div className="pp-employer-signal" aria-hidden="true">
-              AI
-              <br />×<br />
-              LUDZIE
+              <span>AI</span>
+              <span>×</span>
+              <span>Ludzie</span>
             </div>
           </div>
         </section>

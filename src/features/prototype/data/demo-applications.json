@@ -1,0 +1,182 @@
+{
+  "people": [
+    {
+      "id": "candidate-demo-kinga",
+      "role": "candidate",
+      "name": "Kinga Sadowska",
+      "headline": "Product Manager · automatyzacja finansów",
+      "bio": "Prowadzę produkty B2B od badania procesu do pilotażu i pomiaru efektów.",
+      "location": "Warszawa",
+      "cv": "Kinga Sadowska — Product Manager\n2022–2026: rozwój narzędzi do rozliczeń B2B. Warsztaty z księgowością, priorytety pilotażu, pomiar czasu weryfikacji faktur.\n2019–2022: Business Analyst. Mapowanie obiegu dokumentów i analiza wyjątków.",
+      "exampleScore": 88,
+      "exampleSummary": "Prowadziła pilotaż w finansach od badań do pomiaru efektu. Warto dopytać o skalowanie na kolejnych klientów."
+    },
+    {
+      "id": "candidate-demo-pawel",
+      "role": "candidate",
+      "name": "Paweł Maj",
+      "headline": "Specjalista ds. automatyzacji · operacje",
+      "bio": "Upraszczam codzienną pracę zespołów operacyjnych i opisuję obsługę wyjątków.",
+      "location": "Łódź",
+      "cv": "Paweł Maj — Specjalista ds. automatyzacji\n2023–2026: wdrażanie automatyzacji zgłoszeń i kontrola jakości danych. Instrukcje obsługi wyjątków, raporty i szkolenia operatorów.\n2020–2023: koordynacja obsługi klienta.",
+      "exampleScore": 69,
+      "exampleSummary": "Zna procesy operacyjne i obsługę wyjątków. Zakres samodzielnych decyzji produktowych wymaga doprecyzowania."
+    },
+    {
+      "id": "candidate-demo-nina",
+      "role": "candidate",
+      "name": "Nina Baran",
+      "headline": "Machine Learning Engineer · jakość modeli",
+      "bio": "Buduję narzędzia do oceny modeli i monitoruję ich zachowanie po wdrożeniu.",
+      "location": "Kraków",
+      "cv": "Nina Baran — Machine Learning Engineer\n2021–2026: wdrożenia modeli do klasyfikacji tekstu i wyszukiwania. Zbiory ewaluacyjne, monitoring błędów, porównania wersji i rollback.\n2018–2021: Data Scientist w zespole analizy dokumentów.",
+      "exampleScore": 91,
+      "exampleSummary": "Ma doświadczenie w produkcyjnych wdrożeniach, ewaluacji i monitoringu. Warto omówić współpracę z innymi zespołami."
+    },
+    {
+      "id": "candidate-demo-szymon",
+      "role": "candidate",
+      "name": "Szymon Wójcik",
+      "headline": "Software Engineer · integracje AI",
+      "bio": "Tworzę integracje, które pozwalają sprawdzić rozwiązanie z użytkownikami we wczesnym pilotażu.",
+      "location": "Wrocław",
+      "cv": "Szymon Wójcik — Software Engineer\n2022–2026: integracje API, przetwarzanie dokumentów i prototyp wyszukiwania po bazie wiedzy. Kolejki zadań, logi i testy integracyjne.\n2020–2022: backend i utrzymanie usług.",
+      "exampleScore": 74,
+      "exampleSummary": "Sprawnie integruje usługi AI. Warto sprawdzić doświadczenie w ewaluacji i utrzymaniu modeli na większą skalę."
+    },
+    {
+      "id": "candidate-demo-julia",
+      "role": "candidate",
+      "name": "Julia Król",
+      "headline": "Product Designer · doświadczenia z AI",
+      "bio": "Projektuję narzędzia, które pozwalają ludziom zrozumieć i poprawić sugestie AI.",
+      "location": "Wrocław",
+      "cv": "Julia Król — Product Designer\n2021–2026: projektowanie systemów wspomagania decyzji i narzędzi B2B. Badania użyteczności, prototypowanie i współpraca z inżynierami.\n2018–2021: UX Designer. Architektura informacji i dostępność.",
+      "exampleScore": 86,
+      "exampleSummary": "Pokazuje konkretne decyzje o stanach niepewności i korekcie sugestii. Warto dopytać o wpływ projektu po wdrożeniu."
+    },
+    {
+      "id": "candidate-demo-adrian",
+      "role": "candidate",
+      "name": "Adrian Lis",
+      "headline": "Growth Product Designer · onboarding",
+      "bio": "Łączę projektowanie ścieżek aktywacji z analizą lejka i małymi eksperymentami.",
+      "location": "Poznań",
+      "cv": "Adrian Lis — Growth Product Designer\n2022–2026: onboarding w produktach SaaS, analiza lejków, testy ścieżek i komunikacji. Projektowanie pierwszego kontaktu z asystentem tekstowym.\n2019–2022: UX/UI Designer.",
+      "exampleScore": 81,
+      "exampleSummary": "Łączy projektowanie i eksperymenty aktywacyjne. Warto sprawdzić doświadczenie poza etapem pierwszego użycia."
+    },
+    {
+      "id": "employer-plain-sight",
+      "role": "employer",
+      "companyId": "10000000-0000-4000-8000-000000000003",
+      "name": "Alicja Górska",
+      "headline": "Rekruterka · Plain Sight",
+      "bio": "",
+      "location": "Wrocław",
+      "cv": "",
+      "exampleScore": 0,
+      "exampleSummary": ""
+    }
+  ],
+  "applications": [
+    {
+      "candidateId": "candidate-demo-kinga",
+      "jobSlug": "ai-product-manager",
+      "submittedAt": "2026-11-03T08:30:00.000Z",
+      "answer": "W narzędziu rozliczeniowym poprowadziłam badania, wybrałam najprostszy scenariusz do pilotażu i porównałam czas kontroli dokumentów przed wdrożeniem i po nim. Chętnie omówię decyzję o ręcznej weryfikacji wyjątków."
+    },
+    {
+      "candidateId": "candidate-demo-pawel",
+      "jobSlug": "ai-product-manager",
+      "submittedAt": "2026-11-03T10:15:00.000Z",
+      "answer": "Wdrożyłem automatyczne przypisywanie zgłoszeń i wspólnie z zespołem ustaliłem kroki na wypadek błędnej klasyfikacji. Moje doświadczenie koncentruje się na wdrożeniu i współpracy z użytkownikami operacyjnymi."
+    },
+    {
+      "candidateId": "candidate-demo-pawel",
+      "jobSlug": "ai-operations-specialist",
+      "submittedAt": "2026-11-04T08:45:00.000Z",
+      "answer": "Przygotowałem instrukcję obsługi wyjątków i monitoring dla automatyzacji zgłoszeń. Co tydzień sprawdzałem błędnie skierowane sprawy z zespołem i poprawiałem reguły przekazywania ich operatorom."
+    },
+    {
+      "candidateId": "candidate-demo-kinga",
+      "jobSlug": "ai-operations-specialist",
+      "submittedAt": "2026-11-04T09:30:00.000Z",
+      "answer": "W projekcie finansowym zbudowałam tablicę wyjątków i uzgodniłam z księgowością, dla których dokumentów model może sugerować dane. Zdefiniowałam mierniki, które sygnalizowały operatorom problemy z jakością."
+    },
+    {
+      "candidateId": "candidate-demo-nina",
+      "jobSlug": "staff-ai-engineer",
+      "submittedAt": "2026-11-04T11:00:00.000Z",
+      "answer": "Zaplanowałam wdrożenie wyszukiwania dokumentów z ewaluacją błędów, monitoringiem kosztu i możliwością powrotu do poprzedniej wersji. Na rozmowie mogę pokazać syntetyczny przykład zestawu ocen."
+    },
+    {
+      "candidateId": "candidate-demo-szymon",
+      "jobSlug": "staff-ai-engineer",
+      "submittedAt": "2026-11-05T09:15:00.000Z",
+      "answer": "Przygotowałem integrację modelu z bazą wiedzy, kolejkę indeksowania i zabezpieczenie przed powtarzaniem tych samych zadań. W pilotażu mierzyłem opóźnienie odpowiedzi i poprawność działania integracji."
+    },
+    {
+      "candidateId": "candidate-demo-adrian",
+      "jobSlug": "growth-lead-ai-products",
+      "submittedAt": "2026-11-05T10:00:00.000Z",
+      "answer": "Znalazłem wąskie gardło w konfiguracji asystenta i poprowadziłem test skróconego onboardingu. Porównywałem ukończenie pierwszego zadania oraz powrót w kolejnym tygodniu."
+    },
+    {
+      "candidateId": "candidate-demo-kinga",
+      "jobSlug": "growth-lead-ai-products",
+      "submittedAt": "2026-11-05T11:20:00.000Z",
+      "answer": "W produkcie B2B porównałam aktywację klientów w dwóch ścieżkach wdrożenia. Usunęłam z pierwszego dnia kroki, które nie pomagały osiągnąć pierwszego efektu, i obserwowałam dalsze użycie."
+    },
+    {
+      "candidateId": "candidate-demo-julia",
+      "jobSlug": "senior-product-designer-ai",
+      "submittedAt": "2026-11-06T08:20:00.000Z",
+      "answer": "Zaprojektowałam przepływ kontroli sugestii modelu. Po badaniach dodałam obok sugestii źródło i możliwość szybkiej korekty. Chętnie omówię, jak wybierałam informacje, które powinny być widoczne od razu."
+    },
+    {
+      "candidateId": "candidate-demo-adrian",
+      "jobSlug": "senior-product-designer-ai",
+      "submittedAt": "2026-11-06T09:10:00.000Z",
+      "answer": "Zaprojektowałem pierwszy kontakt z asystentem tekstowym i obserwowałem, w których momentach użytkownicy potrzebowali pomocy. W kolejnej wersji dopracowałem przykłady zadań i stany błędów."
+    },
+    {
+      "candidateId": "candidate-demo-nina",
+      "jobSlug": "machine-learning-engineer",
+      "submittedAt": "2026-11-06T09:45:00.000Z",
+      "answer": "Zbudowałam zbiór testowy do porównania modeli klasyfikujących dokumenty. Po wdrożeniu monitorowałam błędy również według typu dokumentu i wprowadziłam progi do kierowania niepewnych przypadków do ręcznej kontroli."
+    },
+    {
+      "candidateId": "candidate-demo-szymon",
+      "jobSlug": "machine-learning-engineer",
+      "submittedAt": "2026-11-06T10:40:00.000Z",
+      "answer": "Zintegrowałem potok przetwarzania dokumentów z usługą wyszukiwania. Dodałem testy regresji integracji i możliwość ponownego przetworzenia błędnych rekordów. Chętnie rozwinę, jak diagnozowałem błędy w indeksie."
+    }
+  ],
+  "contributions": [
+    {
+      "candidateId": "candidate-demo-kinga",
+      "challenge": "Księgowość ręcznie sprawdzała każdą fakturę, także powtarzalne dokumenty ze znanych źródeł.",
+      "contribution": "Poprowadziłam sześć rozmów, wybrałam faktury od stałych dostawców do pilotażu i ustaliłam z księgowością moment ręcznej kontroli.",
+      "aiUse": "Model wyciągał pola z dokumentu i wskazywał niepewne wartości. Księgowa mogła porównać je z oryginałem i poprawić.",
+      "outcome": "W fikcyjnym pilotażu mediana czasu ręcznej kontroli spadła z 5 do 3 minut na dokument.",
+      "reflection": "Na początku warto rozdzielić typy faktur. Skanowane korekty miały inne błędy niż cyfrowe faktury."
+    },
+    {
+      "candidateId": "candidate-demo-nina",
+      "challenge": "Zespół wyszukiwał instrukcje w kilku repozytoriach, a pierwszy prototyp czasem pokazywał starszą wersję dokumentu.",
+      "contribution": "Zaprojektowałam zestaw pytań do oceny wersji i dodałam identyfikatory źródeł z datami obowiązywania.",
+      "aiUse": "Model układał odpowiedź na podstawie wyników wyszukiwania. Dla źródła bez zweryfikowanej daty system pokazywał tylko link.",
+      "outcome": "W fikcyjnym zestawie 40 pytań liczba odpowiedzi korzystających ze starych instrukcji spadła z 9 do 2.",
+      "reflection": "Sam zestaw testowy nie obejmował dokumentów z brakującymi metadanymi. Dodałam takie przypadki w kolejnej iteracji."
+    },
+    {
+      "candidateId": "candidate-demo-julia",
+      "challenge": "Użytkownicy przepisywali sugestie asystenta do formularza bez zaglądania do dokumentu źródłowego.",
+      "contribution": "Poprowadziłam obserwacje, zaprojektowałam podgląd źródła obok sugestii i sprawdziłam prototyp na zadaniach z celowymi błędami.",
+      "aiUse": "Asystent proponował treść na podstawie dokumentu. Projekt dawał człowiekowi możliwość porównania, korekty i odrzucenia sugestii.",
+      "outcome": "W fikcyjnych sesjach pięć z sześciu osób zauważyło błędną sugestię po dodaniu podglądu źródła.",
+      "reflection": "Podgląd pomagał przy krótkich fragmentach. Długie dokumenty wymagały wyraźnego zaznaczenia fragmentu."
+    }
+  ]
+}
